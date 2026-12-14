@@ -1,0 +1,15 @@
+[Unit]
+Description=Edge System Thermal Watchdog & Automated Log Rotator
+After=network.target
+
+[Service]
+Type=simple
+User=pi
+WorkingDirectory=/home/pi/rpi-thermal-watchdog
+ExecStart=/usr/bin/python3 /home/pi/rpi-thermal-watchdog/watchdog.py
+Restart=always
+RestartSec=5
+Environment=MAX_LOG_BYTES=1048576
+
+[Install]
+WantedBy=multi-user.target
